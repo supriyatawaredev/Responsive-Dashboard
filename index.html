@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Responsive Dashboard — HTML & CSS</title>
+  <style>
+    :root{
+      --bg:#f4f7fb; --card:#ffffff; --muted:#6b7280; --accent:#4f46e5; --success:#10b981; --danger:#ef4444;
+      --radius:12px; --shadow: 0 6px 18px rgba(15,23,42,0.06);
+      --gap:18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.35}
+
+    /* Layout */
+    .app{display:grid;grid-template-columns:260px 1fr;gap:var(--gap);min-height:100vh;padding:24px}
+
+    /* Sidebar */
+    .sidebar{background:linear-gradient(180deg,#fff,#fbfdff);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .brand h1{font-size:16px;margin:0}
+    nav ul{list-style:none;padding:0;margin:8px 0}
+    nav li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;color:var(--muted);cursor:pointer}
+    nav li:hover{background:#f1f5ff;color:var(--accent)}
+
+    /* Main */
+    .main{display:flex;flex-direction:column;gap:var(--gap)}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .search{display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:12px;box-shadow:var(--shadow);gap:10px;min-width:320px}
+    .search input{border:0;outline:none;background:transparent;font-size:14px}
+    .user{display:flex;align-items:center;gap:12px}
+    .avatar{width:40px;height:40px;border-radius:999px;background:linear-gradient(135deg,#ffd166,#ef476f);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    .stat{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .stat .info{line-height:1}
+    .stat .info h3{margin:0;font-size:20px}
+    .stat .meta{color:var(--muted);font-size:13px}
+
+    /* Large content area */
+    .content{display:grid;grid-template-columns:2fr 1fr;gap:var(--gap)}
+
+    /* Chart placeholder */
+    .chart{height:220px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+    .chart .legend{display:flex;gap:10px;align-items:center}
+    .bars{display:flex;align-items:end;gap:10px;height:140px;padding:12px}
+    .bar{flex:1;border-radius:6px;background:linear-gradient(180deg,#e6eefc,#dbeafe);display:flex;align-items:end;justify-content:center;padding-bottom:6px;color:#0f172a;font-weight:700}
+
+    /* Table */
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #eef2f7}
+    th{color:var(--muted);font-size:13px}
+    .badge{padding:6px 10px;border-radius:999px;font-size:13px;background:#eefaf1;color:var(--success);display:inline-block}
+
+    /* Responsive / utility */
+    @media (max-width:1000px){.app{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}.search{min-width:unset;width:100%}.brand h1{font-size:14px}}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .actions{display:flex;gap:8px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">DB</div>
+        <div>
+          <h1>Acme Analytics</h1>
+          <div class="muted small">Admin Dashboard</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li>📊 Overview</li>
+          <li>🧑‍💼 Users</li>
+          <li>🛒 Orders</li>
+          <li>💳 Payments</li>
+          <li>⚙️ Settings</li>
+        </ul>
+      </nav>
+
+      <div style="margin-top:18px">
+        <div class="muted small">Storage</div>
+        <div style="margin-top:8px;background:#eef2ff;padding:10px;border-radius:8px">42.3 GB / 128 GB</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="font-size:20px;font-weight:700">Dashboard</div>
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>
+            <input placeholder="Search reports, users, orders..." />
+          </div>
+        </div>
+
+        <div class="user">
+          <div class="actions">
+            <button class="btn">New</button>
+          </div>
+          <div class="avatar">ST</div>
+        </div>
+      </div>
+
+      <section class="grid">
+        <div class="card stat">
+          <div>
+            <div class="meta">Total Revenue</div>
+            <h3>₹ 1,24,560</h3>
+          </div>
+          <div class="muted small">+12% vs last week</div>
+        </div>
+
+        <div class="card stat">
+          <div>
+            <div class="meta">Active Users</div>
+            <h3>8,394</h3>
+          </div>
+          <div class="muted small">+4% this month</div>
+        </div>
+
+        <div class="card stat">
+          <div>
+            <div class="meta">New Orders</div>
+            <h3>1,128</h3>
+          </div>
+          <div class="muted small">Processing 32</div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h3 style="margin:0">Revenue (last 7 days)</h3>
+              <div class="small muted">Overview of sales performance</div>
+            </div>
+            <div class="small muted">Export ▼</div>
+          </div>
+
+          <div class="chart" style="margin-top:12px">
+            <div class="legend small muted">Revenue</div>
+            <div class="bars">
+              <div class="bar" style="height:40%">4.2k</div>
+              <div class="bar" style="height:60%">6.1k</div>
+              <div class="bar" style="height:45%">4.6k</div>
+              <div class="bar" style="height:80%">8.9k</div>
+              <div class="bar" style="height:70%">7.4k</div>
+              <div class="bar" style="height:55%">5.3k</div>
+              <div class="bar" style="height:90%">9.8k</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:12px;gap:12px">
+            <div class="muted small">Conversion rate: <strong>3.6%</strong></div>
+            <div class="muted small">Avg. order value: <strong>₹ 1,098</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px 0">Recent Orders</h3>
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Value</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>#1024</td><td>R. Sharma</td><td>₹ 4,200</td><td><span class="badge">Paid</span></td></tr>
+              <tr><td>#1023</td><td>N. Gupta</td><td>₹ 1,280</td><td><span class="badge">Paid</span></td></tr>
+              <tr><td>#1022</td><td>K. Singh</td><td>₹ 980</td><td><span class="badge" style="background:#fff1f0;color:var(--danger)">Refund</span></td></tr>
+              <tr><td>#1021</td><td>A. Kumar</td><td>₹ 2,740</td><td><span class="badge">Paid</span></td></tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:12px;display:flex;justify-content:flex-end">
+            <div class="small muted">View all orders →</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
